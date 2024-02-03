@@ -24,6 +24,12 @@ This is a technique that I believe is already in use (at least for regular grids
 
 ## Maintain local orthogonality and interpolate with splines
 
+This technique seems interesting because it would allow generating fractals out of curved shapes, but probably very difficult to implement correctly. It's also difficult to describe in words. The idea is that, when we're recursing, we use four-sided shapes, and assign them a local coordinate system, which is always orthogonal. Then, at each corner of the four-sided shape, we "twist" the coordinate system a little (rotate it while maintaining orthogonality). Then, to connect the corners, we use smooth curves instead of straight lines (e.g. use cubic splines).
+
+To recurse, the splines are interpolated to obtain dividing points, and the interpolated coordinate system at that point is also found, then twisted a little from that orientation. The original patch is now split into four patches with slightly different shape, and this continues recursively.
+
+This technique ensures that all points have a well-defined right-angle basis there is no possibility of acute angles during recursion (even though, in the limit of this kind of fractal, the local coordinate systems would not be differentiable).
+
 ## Overlapping regions
 
 This technique does not seem feasible, but I am documenting it as one of the ideas I am not pursuing. The idea is to allow regions to overlap in some way.
